@@ -11,6 +11,7 @@ Professional profile and published search readiness resources for Nataq Ali, SEO
 
 ## New original reference material — December 2026
 
+- [Google AI Overviews readiness checklist](https://nataqali5-creator.github.io/google-ai-overviews-readiness-checklist.html) — a practical optimization checklist grounded in Google's documented requirements.
 - [Google AI search measurement](https://nataqali5-creator.github.io/google-ai-search-visibility-measurement-2026.html)
 - [AI citation evidence log template](https://nataqali5-creator.github.io/ai-search-evidence-log-template.html)
 - [SEO, AEO and GEO practical guide](https://nataqali5-creator.github.io/seo-vs-aeo-vs-geo-practical-guide.html)
