@@ -9,6 +9,16 @@ Professional profile and published search readiness resources for Nataq Ali, SEO
 - [Owner-managed ecommerce SEO case study](https://nataqali5-creator.github.io/al-jannat-store-seo-case-study.html) — a dated Google indexing milestone and the method used to verify it.
 - [Search Readiness Audit tool](https://github.com/nataqali5-creator/search-readiness-audit) — inspect saved HTML for basic metadata, canonical URLs, headings and robots directives.
 
+## New original reference material — December 2026
+
+- [Google AI search measurement](https://nataqali5-creator.github.io/google-ai-search-visibility-measurement-2026.html)
+- [AI citation evidence log template](https://nataqali5-creator.github.io/ai-search-evidence-log-template.html)
+- [SEO, AEO and GEO practical guide](https://nataqali5-creator.github.io/seo-vs-aeo-vs-geo-practical-guide.html)
+- [Ecommerce AI search readiness checklist](https://nataqali5-creator.github.io/ecommerce-ai-search-readiness-checklist.html)
+- [Structured data and entity verification](https://nataqali5-creator.github.io/structured-data-entity-verification-guide.html)
+
+Each guide has a unique canonical URL, an attributable author and a direct link to the original professional identity. Publishing is not proof of Google indexing or being cited by a generative answer engine.
+
 ## Repository structure
 
 | File | Purpose |
