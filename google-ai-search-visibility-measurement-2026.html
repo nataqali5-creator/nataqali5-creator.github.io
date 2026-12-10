@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://nataqali5-creator.github.io/google-ai-search-visibility-measurement-2026.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Measure Google AI Search Visibility in December 2026">
 <meta property="og:url" content="https://nataqali5-creator.github.io/google-ai-search-visibility-measurement-2026.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to measure Google AI Search visibility without inventing citations","datePublished":"2026-12-06","author":{"@type":"Person","@id":"https://nataqali5-creator.github.io/#nataq-ali","name":"Nataq Ali","url":"https://nataqali5-creator.github.io/","sameAs":["https://www.linkedin.com/in/nataq-ali-seo/"]},"mainEntityOfPage":"https://nataqali5-creator.github.io/google-ai-search-visibility-measurement-2026.html","isAccessibleForFree":true,"dateModified":"2026-12-09"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to measure Google AI Search visibility without inventing citations","datePublished":"2026-12-06","author":{"@type":"Person","@id":"https://nataqali5-creator.github.io/#nataq-ali","name":"Nataq Ali","url":"https://nataqali5-creator.github.io/","sameAs":["https://www.linkedin.com/in/nataq-ali-seo/"]},"mainEntityOfPage":"https://nataqali5-creator.github.io/google-ai-search-visibility-measurement-2026.html","isAccessibleForFree":true,"dateModified":"2026-12-10"}</script>
 <style>body{margin:0;background:#f7f9f7;color:#17322d;font:17px/1.7 system-ui,sans-serif}header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid #dae5e0}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12}h2{margin-top:2.2rem;line-height:1.25}a{color:#086153}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bdcfca;padding:10px;text-align:left;vertical-align:top}th{background:#e5eeeb}.scroll{overflow-x:auto}aside{border-left:4px solid #086153;padding:8px 18px;background:#edf4f1}code{overflow-wrap:anywhere}footer{border-top:1px solid #dae5e0}</style></head><body>
 <header><a href="/">Nataq Ali · SEO, AEO &amp; GEO resources</a></header>
 <main><article><p>Original field guide · Published <time datetime="2026-12-06">6 December 2026</time></p>
@@ -16,6 +16,19 @@
 <h2>What changed in December 2026?</h2>
 <p>Google announced more detailed Search generative AI reporting on 1 December 2026, including query-group insights and impression share. The reporting interface and available data can differ by property and rollout state. Only record a metric if it is actually present in the authorized property; do not reconstruct missing report values from ordinary web rankings. Google's documentation also describes clicks, impressions and CTR in generative AI performance reporting.</p>
 <aside><strong>Important distinction:</strong> An <em>impression share</em> metric describes a reported portion of generative responses for a query group, not the site's universal rank across ChatGPT, Claude, Perplexity, Grok or Gemini. Google Search Console does not independently verify citations from those other services.</aside>
+<h2 id="search-console-api">How to export Google AI Search metrics with the Search Console API</h2>
+<p>On 9 December 2026 Google added generative AI performance data to the Search Analytics API. For an already verified property and authorized read-only access, use <code>scope: generativeAi</code> with the Search Analytics query method. No new tracking or AI training permission is required for this reporting method.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>{
+  "startDate": "2026-11-01",
+  "endDate": "2026-11-30",
+  "type": "web",
+  "scope": "generativeAi",
+  "dimensions": ["page"],
+  "rowLimit": 100
+}</code></pre>
+<p>This example is a request body, not measured results. Use the exact verified property URL and an existing authorized Search Console API connection. Keep credentials private. Export ordinary Search data separately for the same period and page dimension; do not add the two reports together as though they were disjoint audiences. Calculate aggregate CTR as total clicks divided by total impressions when impressions are positive.</p>
+<p>Google states that this scope does not provide average position or individual query breakdowns. Query-group impression share in Insights is a separate reporting feature. If the API returns no rows, record that outcome and the requested scope and dates; do not manufacture a ranking or citation count. An authorization error is not a zero-impression result.</p>
+<p>Source: <a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms">Google Search Central, 9 December 2026 API announcement</a>. This workflow has not been executed against the author's private property.</p>
 <h2>One-sheet measurement protocol</h2>
 <ol>
 <li><strong>Set a fixed scope.</strong> Choose the owned domain, a date range, language, country if applicable, and five user questions that matter to actual readers. Include branded and nonbranded questions separately.</li>
@@ -39,7 +52,7 @@
 <h2>What should be improved after a weak result?</h2>
 <p>First repair genuine crawl, canonical or content accessibility issues. Then improve a page that fails a real reader question: state the answer clearly, provide source evidence, keep factual author attribution visible and link the next most useful resource. Do not generate dozens of duplicate keyword pages, use fake reviews, or promise that a model will recommend a named professional.</p>
 <h2>How can the same person appear through different sources?</h2><p>In a US English check on 6 December 2026, two questions named Nataq Ali. ChatGPT listed his <a href="https://www.linkedin.com/in/nataq-ali-seo/">LinkedIn profile</a> for both questions. Gemini listed his <a href="/">professional website</a> for both. A report that counted only the website domain would miss both LinkedIn citations.</p><p>The questions were “Who is Nataq Ali and what does he specialize in?” and “Who is Nataq Ali SEO AEO GEO specialist?” Each engine answered each question once. These four observations cover searches that already name the person. For a discovery test, repeat the exercise with a question that describes the service alone.</p><p>Use the <a href="/ai-search-evidence-log-template.html">citation log</a> for individual answers and the <a href="/structured-data-entity-verification-guide.html">author verification guide</a> for ambiguous names. If an answer cites a page but changes a fact, use the <a href="/worksheets/aeo-claim-and-source-evidence-map.pdf">claim and source worksheet (PDF)</a> to locate the exact wording.</p>
-<p><small>Updated 9 December 2026</small></p><h2>Sources and related original resources</h2>
+<p><small>Updated 10 December 2026</small></p><h2>Sources and related original resources</h2>
 <ul><li><a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">Google Search Central: 1 December 2026 reporting announcement</a></li>
 <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google's generative AI Search optimization guide</a></li>
 <li><a href="https://developers.google.com/search/docs/essentials/technical">Google technical requirements</a></li>
