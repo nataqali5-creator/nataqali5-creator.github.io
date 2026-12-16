@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What Is SEO? A Practical Guide for Small Businesses | Nataq Ali</title><meta name="description" content="Learn how search engine optimization works. Use a Shopify example and a four-step diagnostic to check indexing, impressions, clicks and enquiries."><link rel="canonical" href="https://nataqali5-creator.github.io/what-is-seo.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is SEO? A Practical Guide for Small Businesses","description":"Learn how search engine optimization works. Use a Shopify example and a four-step diagnostic to check indexing, impressions, clicks and enquiries.","mainEntityOfPage":"https://nataqali5-creator.github.io/what-is-seo.html","datePublished":"2026-12-16","author":{"@type":"Person","@id":"https://nataqali5-creator.github.io/#nataq-ali","name":"Nataq Ali","url":"https://nataqali5-creator.github.io/"}}</script>
+<title>What Is SEO? A Practical Guide for Small Businesses | Nataq Ali</title><meta name="description" content="Learn how SEO works, diagnose a Shopify search problem and compare clicks and impressions with a free two-period CTR calculator."><link rel="canonical" href="https://nataqali5-creator.github.io/what-is-seo.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is SEO? A Practical Guide for Small Businesses","description":"Learn how SEO works, diagnose a Shopify search problem and compare clicks and impressions with a free two-period CTR calculator.","mainEntityOfPage":"https://nataqali5-creator.github.io/what-is-seo.html","datePublished":"2026-12-16","author":{"@type":"Person","@id":"https://nataqali5-creator.github.io/#nataq-ali","name":"Nataq Ali","url":"https://nataqali5-creator.github.io/"}}</script>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:820px;padding:24px clamp(16px,5vw,46px) 64px;font:17px/1.68 system-ui;color:#17332f}a{color:#006250;text-underline-offset:3px}header,footer{padding:16px 0;border-block:1px solid #c6dad4}h1,h2{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(36px,6vw,54px);margin:32px 0 14px}h2{margin:38px 0 15px}small{color:#46625b}details{background:#eff7f4;border-radius:10px;margin:9px 0;padding:15px 20px}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}table{width:100%;border-collapse:collapse;font-size:.91em}th,td{padding:9px 5px;text-align:right;border-bottom:1px solid #c6dad4}th:first-child,td:first-child{text-align:left}th{background:#eff7f4}footer{margin-top:38px}li{margin:8px 0}@media(max-width:420px){table{font-size:13px}}
-</style></head><body>
+.calc{padding:18px;background:#edf6f2;border-radius:14px}.calc fieldset{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0;margin:0 0 12px;border:1px solid #b1cec4;border-radius:9px}.calc legend{font-weight:700}.calc input{display:block;width:100%;padding:8px;border:1px solid #83aaa0;border-radius:6px;font:inherit}.calc output{display:block;margin:12px 0;font-weight:600}.calc button{background:#005946;color:white;padding:10px 14px;border:0;border-radius:7px;cursor:pointer;font:inherit}@media(max-width:480px){.calc fieldset{grid-template-columns:1fr}}</style></head><body>
 <header><a href="/">Nataq Ali</a> &nbsp; / &nbsp; SEO field guide</header>
 <main><article><h1>What Is SEO? A Practical Guide for Small Businesses</h1>
 <small>By <a rel="author" href="/">Nataq Ali</a>, SEO specialist in Sargodha, Pakistan · 16 December 2026</small>
@@ -25,7 +25,25 @@
 <p>Here is a fictional example using two equal periods. The store corrected its product title and destination at the same time.</p>
 <table><thead><tr><th>Period</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Orders</th></tr></thead><tbody><tr><td>Before</td><td>500</td><td>10</td><td>2%</td><td>1</td></tr><tr><td>After</td><td>400</td><td>16</td><td>4%</td><td>2</td></tr></tbody></table>
 <p>Click-through rate (CTR) is clicks divided by impressions. The store received six more clicks despite appearing 100 fewer times. With only three orders across both periods, the owner still needs more evidence before attributing a sales change to SEO.</p>
-<h2>How do I combine two click-through rates?</h2><p>Add the clicks and impressions first. In the example above, 26 clicks across 900 impressions give a combined CTR of 2.89%. Averaging 2% and 4% would give the smaller month too much weight.</p><p>Try the numbers in my <a href="https://gist.github.com/nataqali5-creator/5d7b5a76710d14219d3f263eb2cbb6f3">HTML CTR calculator example</a>. Copy the HTML into a local file to run it in your browser.</p><h2>How does local SEO differ?</h2>
+<h2>How do I combine two click-through rates?</h2><p>Add the clicks and impressions first. In the example above, 26 clicks across 900 impressions give a combined CTR of 2.89%. Averaging 2% and 4% would give the smaller month too much weight.</p><section id="ctr-calculator"><h2>Compare organic click-through rates</h2><p>Enter counts from two non-overlapping periods with the same page, market and device filters. The calculation runs in your browser.</p>
+<div class="calc"><fieldset><legend>Before</legend><label>Impressions<input type="number" min="0" value="500"></label><label>Clicks<input type="number" min="0" value="10"></label></fieldset><fieldset><legend>After</legend><label>Impressions<input type="number" min="0" value="400"></label><label>Clicks<input type="number" min="0" value="16"></label></fieldset>
+<output aria-live="polite"></output><button type="button">Restore example</button></div></section>
+<script>
+function compareCTR(a,b,c,d){
+ const values=[a,b,c,d];
+ if(!values.every(n=>Number.isSafeInteger(n)&&n>=0)||b>a||d>c||!Number.isSafeInteger(a+c))return 'Use whole counts. Clicks cannot exceed impressions.';
+ if(a+c===0)return 'No impressions recorded. CTR is undefined.';
+ const pct=(x,y)=>(100*x/y).toFixed(2)+'%';
+ const delta=d-b;
+ const change=(a&&c)?' CTR change: '+(100*(d/c-b/a)).toFixed(2)+' percentage points.':' A change in CTR requires impressions in both periods.';
+ return 'Combined CTR: '+pct(b+d,a+c)+' ('+(b+d)+' clicks from '+(a+c)+' impressions). Click change: '+(delta>0?'+':'')+delta+'.'+change;
+}
+const calculator=document.querySelector('.calc'), fields=[...calculator.querySelectorAll('input')];
+function recalc(){calculator.querySelector('output').textContent=compareCTR(...fields.map(el=>el.valueAsNumber))}
+calculator.addEventListener('input',recalc);
+calculator.querySelector('button').addEventListener('click',()=>{fields.forEach(el=>el.value=el.defaultValue);recalc()});
+recalc();
+</script><p>Try the numbers in my <a href="https://gist.github.com/nataqali5-creator/5d7b5a76710d14219d3f263eb2cbb6f3">HTML CTR calculator example</a>. Copy the HTML into a local file to run it in your browser.</p><h2>How does local SEO differ?</h2>
 <p>A customer looking for cable pickup in Sargodha needs different information from someone ordering nationwide. If pickup is available, state the actual location, hours and collection process. If the store ships only, give the delivery area and time estimate instead.</p>
 <h2>What should I check next?</h2><ul><li><a href="/seo-specialist.html">What does an SEO specialist do?</a> Compare professional help with work you can do yourself.</li>
 <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google’s SEO Starter Guide</a> covers discovery and page organization.</li>
