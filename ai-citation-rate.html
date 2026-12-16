@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often did AI answers cite your page? | Nataq Ali</title><meta name="description" content="Count each completed answer once. A mention is a visible name. A citation is a link to the specific page you are measuring."><link rel="canonical" href="https://nataqali5-creator.github.io/ai-citation-rate.html">
+<style>body{font:1.08rem/1.6 system-ui;color:#152d39;background:#faf9f5;margin:4vh auto;padding:0 5%;max-width:720px}a{color:#07665d}h1,h2{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(2rem,6vw,3.25rem)}form{background:white;padding:1.3rem;border:1px solid #ccdad7;border-radius:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border:1px solid #658480;border-radius:6px}output{display:block;background:#103e40;color:white;padding:1rem;margin:1rem 0;border-radius:8px}button{font:inherit;color:#07544a;background:#e3f5ee;border:0;padding:.5rem 1rem;cursor:pointer}</style>
+<main><a href="/#work">All guides and tools</a><h1>How often did AI answers cite your page?</h1>By <a href="https://www.linkedin.com/in/nataq-ali-seo/">Nataq Ali</a> · SEO, AEO &amp; GEO Specialist<p>Count each completed answer once. A mention is a visible name. A citation is a link to the specific page you are measuring.</p>
+<form><section><label>Completed answers<input type="number" required min="0" step="1" value="20"></label><label>Answers naming you<input type="number" required min="0" step="1" value="9"></label><label>Answers citing the page<input type="number" required min="0" step="1" value="6"></label><label>Answers doing both<input type="number" required min="0" step="1" value="4"></label></section><output aria-live="polite"></output><button type="reset">Restore example</button></form>
+<h2>Worked example</h2><p>In the example, nine answers mention the name and six link to the page. Four do both. Eleven distinct answers contain at least one signal. Adding nine and six would count those four answers twice.</p><h2>How to read the result</h2><p>Divide answers with a verified page link by all completed answers, including those with no links. Keep failed runs in a separate log. Record prompt, date, platform, language and location for each observation. The result describes this sample only.</p><p>Calculations run in your browser.</p></main>
+<script>
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}),pct=x=>fmt(100*x)+'%'
+function calculate(a,b,c,d){if(!a||d>Math.min(b,c)||b+c-d>a)return "Check the overlap and total. Every answer counted in both must also occur in each group."
+return "Mention rate "+pct(b/a)+" · Citation rate "+pct(c/a)+". Name only "+(b-d)+" · Link only "+(c-d)+" · Both "+d+" · Neither "+(a-b-c+d)+"."}
+const form=document.querySelector('form')
+function update(){const v=Array.from(form.querySelectorAll('input'),e=>e.valueAsNumber)
+form.querySelector('output').textContent=v.every(x=>Number.isSafeInteger(x)&&x>=0)?calculate(...v):'Enter a nonnegative whole number in every field.'}
+form.oninput=update
+form.onreset=()=>setTimeout(update,0)
+form.onsubmit=e=>e.preventDefault()
+update()
+</script></html>
