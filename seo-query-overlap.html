@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO query overlap calculator for two pages | Nataq Ali</title>
+<meta name="description" content="Compare two search query lists, see shared and unique terms, and decide what to inspect before merging pages. Includes a Shopify example and Roman Urdu questions.">
+<link rel="canonical" href="https://nataqali5-creator.github.io/seo-query-overlap.html"><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#163432;font:18px/1.55 system-ui}main{width:min(930px,92%);margin:35px auto}a{color:#00625c}h1{font: bold clamp(35px,6vw,58px)/1.1 Georgia;margin:.5em 0}section{background:white;border:1px solid #c9d6cf;padding:4%;border-radius:18px}.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}textarea{display:block;width:100%;padding:12px;margin:8px 0;font:16px/1.6 system-ui;min-height:145px;border:1px solid #658880;border-radius:8px}button{color:white;background:#09564c;border:none;border-radius:8px;padding:12px 18px;margin:5px 5px 5px 0;font:inherit;cursor:pointer}button+button{color:#153f37;background:#e6eee9}output{display:block;border-top:3px solid #dda747;margin-top:20px;padding-top:15px;font-weight:bold;font-size:1.4em}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}footer{border-top:1px solid #b8caca;padding:18px 0}p{max-width:75ch}@media(max-width:620px){.row{grid-template-columns:1fr}}</style></head><body><main><a href="/">Nataq Ali</a> / <a href="/what-is-seo.html">SEO guide</a>
+<h1>Do two pages answer the same search?</h1>
+<p>Compare the queries for two URLs. The overlap score is the number of shared search terms divided by the number of distinct terms across both lists. A high score alone cannot tell you whether to merge pages.</p>
+<section><div class="row"><label>Page A · one query per line<textarea id="left">usb c charger
+20w charger
+charger price in pakistan
+best charger for phone</textarea></label><label>Page B · one query per line<textarea id="right">USB C charger
+20w charger
+20w charger warranty
+20w charger cable included</textarea></label></div>
+<button id="run">Compare queries</button><button id="clear">Clear lists</button>
+<output id="score" aria-live="polite"></output><pre id="details"></pre><small>Runs in your browser. Matching ignores case, duplicate lines and extra spaces. Spelling variants remain separate.</small></section>
+<h2>How do I use Search Console data?</h2><p>Choose the same country, device and dates for both pages. Filter by exact page URL and copy the search queries for each page into its box. Leave out the column heading. Use the same selection rule for both lists. A short export only measures overlap in those rows.</p>
+<h2>Should I combine a collection and a product page?</h2><p>In the sample, two of six distinct queries match. The collection helps shoppers choose a charger. The product page answers questions about warranty and included cables. Keep those details on the product page and link to it from the collection. Check the search results and clicks for the shared terms before making any redirects.</p>
+<h2>What if the search is in Roman Urdu?</h2><p>“Charger ke sath cable milti hai?” and “Does the charger include a cable?” ask the same question, but this tool counts them separately. Review the unique lists by hand. For an answer test, ask both questions and check whether the cited page explicitly lists box contents. If it only mentions charging speed, the evidence is missing.</p>
+<p>Try the <a href="/product-answer-test.html">product answer test</a> or <a href="/ai-citation-rate.html">measure AI citations</a>.</p><footer>Built by <a rel="author" href="https://www.linkedin.com/in/nataq-ali-seo/">Nataq Ali</a> · SEO, AEO and GEO specialist in Pakistan</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function terms(s){return new Set(s.split(/\n/).map(x=>x.trim().toLowerCase().replace(/\s+/g,' ')).filter(Boolean))}
+function calc(a,b){let A=terms(a),B=terms(b),all=new Set([...A,...B]),same=[...A].filter(x=>B.has(x));return {valid:A.size>0&&B.size>0,n:all.size,same,a:[...A].filter(x=>!B.has(x)),b:[...B].filter(x=>!A.has(x))}}
+function run(){let r=calc(el('left').value,el('right').value);el('score').textContent=r.valid?(100*r.same.length/r.n).toFixed(1)+'% overlap · '+r.same.length+' shared out of '+r.n:'Enter a query in both lists.';el('details').textContent=r.valid?['Shared','Only A','Only B'].map((x,i)=>x+'\n'+([r.same,r.a,r.b][i].join('\n')||'—')).join('\n\n'):''}
+el('run').onclick=run;el('clear').onclick=()=>{el('left').value=el('right').value='';run();el('left').focus()};run()
+</script></body></html>
